@@ -11,6 +11,9 @@ import { bindDropAndPaste, fileToPages, ingestFiles, receiveSharedFiles } from '
 import { L, bindLibrary, refreshLib } from './library/library.js';
 import { toast } from './ui/dialogs.js';
 import { checkMove } from './settings/move.js';
+import { bindTheme } from './core/theme.js';
+
+bindTheme();
 
 /* =====================================================================
    BOOT

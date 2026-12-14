@@ -1,0 +1,56 @@
+/* ---------- dark mode (Settings → Appearance) ----------
+   Only the app's chrome changes. Pages, paper previews and note thumbnails keep their paper colour,
+   so ink looks the same as it will in exports. */
+:root[data-theme=dark]{
+  color-scheme:dark;
+  --bg:#1c1c1e; --panel:#2c2c2e; --ink:#f2f2f7; --muted:#a1a1a8; --faint:#6c6c72;
+  --line:#3a3a3c; --line2:#4a4a4e; --accent:#4f7df2; --accent-soft:rgba(79,125,242,.2); --danger:#ff5f52;
+  --desk:#121214;
+}
+:root[data-theme=dark] .btn:active{background:#3a3a3c}
+:root[data-theme=dark] .btn.primary:active{background:#3d68d8}
+:root[data-theme=dark] .ibtn:active,:root[data-theme=dark] .ibtn.on{background:#3a3a3c}
+:root[data-theme=dark] .pop{box-shadow:0 0 0 1px rgba(255,255,255,.08),0 12px 36px rgba(0,0,0,.55)}
+:root[data-theme=dark] .pop .mi:active,:root[data-theme=dark] .pop .mi:hover{background:#3a3a3c}
+:root[data-theme=dark] .modal-back{background:rgba(0,0,0,.55)}
+:root[data-theme=dark] .modal{box-shadow:0 0 0 1px rgba(255,255,255,.06),0 24px 70px rgba(0,0,0,.6)}
+:root[data-theme=dark] .mbody p{color:#d1d1d6}
+:root[data-theme=dark] .inp{background:#1c1c1e}
+:root[data-theme=dark] .tpl{color:#d1d1d6}
+:root[data-theme=dark] .chip i{box-shadow:inset 0 0 0 1px rgba(255,255,255,.22)}
+:root[data-theme=dark] .switch{background:#48484a}
+:root[data-theme=dark] .switch.on{background:#30d158}
+:root[data-theme=dark] .progress{background:#3a3a3c}
+:root[data-theme=dark] #toast{background:#3a3a3c;box-shadow:0 6px 20px rgba(0,0,0,.4)}
+/* library */
+:root[data-theme=dark] #crumbs button:active,:root[data-theme=dark] .tile .more:active{background:#3a3a3c}
+:root[data-theme=dark] .tile.folder:active{background:#3a3a3c}
+:root[data-theme=dark] .tile.note .thumb{border-color:transparent;box-shadow:0 0 0 1px rgba(255,255,255,.06),0 6px 16px -8px rgba(0,0,0,.6)}
+:root[data-theme=dark] .brand-mark{box-shadow:inset 0 -1px 0 rgba(0,0,0,.3)}
+:root[data-theme=dark] .move-banner{border-color:rgba(79,125,242,.4)}
+/* editor chrome */
+:root[data-theme=dark] .ed-title:focus{background:#3a3a3c}
+:root[data-theme=dark] .tool{color:#e5e5ea}
+:root[data-theme=dark] .tool.on{color:#8eaaf7}
+:root[data-theme=dark] .tool .dot{box-shadow:0 0 0 1px rgba(255,255,255,.3)}
+:root[data-theme=dark] .sw i{box-shadow:inset 0 0 0 1px rgba(255,255,255,.28)}
+:root[data-theme=dark] .sw.custom.on i{box-shadow:inset 0 0 0 1px rgba(255,255,255,.28),inset 0 0 0 4px var(--panel)}
+:root[data-theme=dark] .sz.on{background:#3a3a3c}
+:root[data-theme=dark] .sz b{box-shadow:0 0 0 1px rgba(255,255,255,.3)}
+:root[data-theme=dark] .sz.er b{border-color:var(--ink);box-shadow:none}
+:root[data-theme=dark] .sz.tx{color:var(--ink)}
+:root[data-theme=dark] .seg{background:#1c1c1e}
+:root[data-theme=dark] .seg button{color:#c7c7cc}
+:root[data-theme=dark] .seg button.on{background:#48484a;color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.4)}
+:root[data-theme=dark] .shp.on{background:rgba(79,125,242,.16)}
+:root[data-theme=dark] .page{box-shadow:0 0 0 1px rgba(255,255,255,.05),0 8px 24px -6px rgba(0,0,0,.6)}
+:root[data-theme=dark] .sel-bar{background:#3a3a3c;box-shadow:0 0 0 1px rgba(255,255,255,.08),0 6px 20px rgba(0,0,0,.5)}
+:root[data-theme=dark] .sel-bar button:active{background:rgba(255,255,255,.16)}
+/* paper picker preview, import, feedback */
+:root[data-theme=dark] .pp-prev canvas{box-shadow:0 0 0 1px var(--line2),0 6px 18px -8px rgba(0,0,0,.6)}
+:root[data-theme=dark] .dest-new:active,:root[data-theme=dark] .dest-row:active,:root[data-theme=dark] .dest-row:hover{background:#3a3a3c}
+:root[data-theme=dark] .fb-chip{background:#3a3a3c}
+:root[data-theme=dark] .fb-tip{background:#1c1c1e}
+/* settings: appearance switcher */
+.theme-seg{flex:none}
+:root[data-theme=dark] .page{color:#1d1d1f;color-scheme:light}

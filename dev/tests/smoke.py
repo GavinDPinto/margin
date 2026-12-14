@@ -340,7 +340,10 @@ async def main():
 
             # ---------- PDF: drop into open note, export ----------
             n_pages = await J(page, '__margin.E.pages.length')
-            await drop_file(page, '#scroller', pdf_b64, 'Slides.pdf', 'application/pdf'); await page.wait_for_timeout(3500)
+            await drop_file(page, '#scroller', pdf_b64, 'Slides.pdf', 'application/pdf')
+            try: await page.wait_for_function(f'__margin.E.pages.length >= {n_pages + 3}', timeout=15000)
+            except Exception: pass
+            await page.wait_for_timeout(300)
             check('drop PDF into note adds pages', await J(page, '__margin.E.pages.length') == n_pages + 3)
             await page.click('#ed-more'); await page.click('.pop .mi:has-text("Export as PDF")')
             await page.wait_for_selector('.modal .btn.primary:has-text("Download")', timeout=20000)
@@ -388,6 +391,34 @@ async def main():
             await page.reload(); await page.wait_for_timeout(900)
             check('data survives reload', await J(page, '[__margin.L.notes.length, __margin.L.folders.length]') == [3, 1])
             await page.screenshot(path=str(SHOTS / 'library.png'))
+
+            # ---------- dark mode ----------
+            theme = "document.documentElement.dataset.theme || 'light'"
+            bg = "getComputedStyle(document.body).backgroundColor"
+            check('light appearance by default', await J(page, theme) == 'light' and await J(page, '__margin.SET.theme') == 'light')
+            await page.click('#btn-settings'); await page.wait_for_timeout(200)
+            check('settings offers Light / Dark / Automatic', await J(page, "[...document.querySelectorAll('.theme-seg button')].map(b=>b.textContent).join()") == 'Light,Dark,Automatic')
+            await page.click('.theme-seg [data-v=dark]'); await page.wait_for_timeout(250)
+            check('dark mode turns on from settings', await J(page, theme) == 'dark' and await J(page, bg) == 'rgb(28, 28, 30)' and await J(page, "document.querySelector('.theme-seg [data-v=dark]').classList.contains('on')"))
+            await page.screenshot(path=str(SHOTS / 'settings-dark.png'))
+            await page.click('.modal .btn:has-text("Done")'); await page.wait_for_timeout(400)
+            await page.reload(); await page.wait_for_timeout(900)
+            check('dark mode is remembered after reload', await J(page, theme) == 'dark' and await J(page, "document.querySelector('meta[name=theme-color]').content") == '#1c1c1e')
+            await page.screenshot(path=str(SHOTS / 'library-dark.png'))
+            await page.evaluate("__margin.openNote(__margin.L.notes[0].id)"); await page.wait_for_timeout(800)
+            check('dark mode: pages keep their paper colour', await J(page, "getComputedStyle(document.querySelector('#pages .page')).backgroundColor") == 'rgb(255, 255, 255)'
+                  and await J(page, "getComputedStyle(document.querySelector('.ed-top')).backgroundColor") == 'rgb(44, 44, 46)')
+            await page.screenshot(path=str(SHOTS / 'editor-dark.png'))
+            await page.click('#ed-back'); await page.wait_for_timeout(700)
+            await page.emulate_media(color_scheme='dark')
+            await page.click('#btn-settings'); await page.wait_for_timeout(200)
+            await page.click('.theme-seg [data-v=system]'); await page.wait_for_timeout(200)
+            sys_dark = await J(page, theme) == 'dark'
+            await page.emulate_media(color_scheme='light'); await page.wait_for_timeout(200)
+            check('automatic appearance follows the device', sys_dark and await J(page, theme) == 'light')
+            await page.click('.theme-seg [data-v=light]'); await page.wait_for_timeout(250)
+            check('back to light mode', await J(page, theme) == 'light' and await J(page, bg) == 'rgb(246, 245, 241)')
+            await page.click('.modal .btn:has-text("Done")'); await page.wait_for_timeout(400)
 
             # ---------- moving to the new address ----------
             await page.evaluate("localStorage.setItem('margin.testOldHome','1'); localStorage.setItem('margin.testMoveReady','1')")

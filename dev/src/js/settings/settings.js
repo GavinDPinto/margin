@@ -2,8 +2,9 @@
 import { SET, saveSettings } from '../core/config.js';
 import { icon } from '../core/icons.js';
 import { DB } from '../core/storage.js';
-import { $, $$, now } from '../core/util.js';
+import { $, $$, esc, now } from '../core/util.js';
 import { APP_VERSION } from '../core/version.js';
+import { THEMES, applyTheme } from '../core/theme.js';
 import { E, live } from '../editor/editor.js';
 import { refreshLib } from '../library/library.js';
 import { confirmBox, fileReadyBox, modal, pickFile, progressBox, toast } from '../ui/dialogs.js';
@@ -19,6 +20,7 @@ export async function settingsDialog() {
   const body = document.createElement('div');
   const draw = () => {
     body.innerHTML = `
+      <div class="switch-row"><div><div class="t">Appearance</div><div class="d">Dark mode darkens the library, toolbars and menus. Pages keep their paper colour.</div></div><div class="seg theme-seg" role="radiogroup" aria-label="Appearance">${THEMES.map(([k, n]) => `<button data-s="theme" data-v="${k}" role="radio" aria-checked="${SET.theme === k}" class="${SET.theme === k ? 'on' : ''}">${esc(n)}</button>`).join('')}</div></div>
       <div class="switch-row"><div><div class="t">Draw with finger</div><div class="d">Off: Pencil draws, fingers scroll &amp; pinch. Turns off automatically when a Pencil is used.</div></div><button class="switch ${SET.fingerDraw ? 'on' : ''}" data-s="finger" aria-label="Draw with finger"></button></div>
       <div class="switch-row"><div><div class="t">Back up everything</div><div class="d">Save all folders, notes and PDFs to one file.</div></div><button class="btn" data-s="export">${icon('download')}Export</button></div>
       <div class="switch-row"><div><div class="t">Restore a backup</div><div class="d">Adds notes from a backup file. This is also how you bring notes from the old Margin address.</div></div><button class="btn" data-s="import">${icon('upload')}Import</button></div>
@@ -27,6 +29,7 @@ export async function settingsDialog() {
   draw();
   body.addEventListener('click', async e => {
     const b = e.target.closest('[data-s]'); if (!b) return;
+    if (b.dataset.s === 'theme') { SET.theme = b.dataset.v; saveSettings(); applyTheme(); draw(); }
     if (b.dataset.s === 'finger') { SET.fingerDraw = !SET.fingerDraw; if (SET.fingerDraw) E.penSeen = false; saveSettings(); draw(); }
     if (b.dataset.s === 'export') exportBackup();
     if (b.dataset.s === 'import') importBackup();

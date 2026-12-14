@@ -40,7 +40,7 @@ export function renderToolbar() {
       if (t === 'text') return `<button class="sz tx ${on}" data-size="${s}" style="font-size:${11 + i * 4}px">A</button>`;
       if (t === 'eraser') { const d = 7 + i * 6; return `<button class="sz er ${on}" data-size="${s}"><b style="width:${d}px;height:${d}px"></b></button>`; }
       const d = t === 'hl' ? 6 + i * 5 : 3 + i * 3.5;
-      return `<button class="sz ${on}" data-size="${s}"><b style="width:${d}px;height:${d}px;${t === 'hl' ? `background:${cfg.color};opacity:.8;border-radius:3px` : `background:${t === 'pen' ? cfg.color : '#2c2c2e'}`}"></b></button>`;
+      return `<button class="sz ${on}" data-size="${s}"><b style="width:${d}px;height:${d}px;${t === 'hl' ? `background:${cfg.color};opacity:.8;border-radius:3px` : `background:${t === 'pen' ? cfg.color : 'var(--ink)'}`}"></b></button>`;
     }).join('') + `<button class="szval" data-act="size" data-popanchor title="Exact size">${icon('sliders')}${fmtSize(cfg.size)}</button>`;
   }
   let o = '';
